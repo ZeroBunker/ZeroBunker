@@ -22,7 +22,7 @@ A switch at the top of the navigation moves between the modes the account has.
 They talk to the ZeroBunker server (separate repository); its API contract is in the server's
 `docs/ARCHITECTURE.md` and `api/openapi.yaml`.
 
-Licence: to be decided.
+Licence: [GNU AGPL-3.0](LICENSE).
 
 ## Prerequisites
 
