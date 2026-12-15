@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+apps/*/src-tauri/target/
+apps/*/src-tauri/gen/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Logs, OS and editor files
+*.log
+.DS_Store
+.idea/
+.vscode/

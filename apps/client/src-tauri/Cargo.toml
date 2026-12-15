@@ -1,0 +1,43 @@
+[package]
+name = "zerobunker"
+version = "0.1.0"
+description = "ZeroBunker desktop app (customers, storage providers, platform admins)"
+edition = "2021"
+rust-version = "1.85"
+
+[lib]
+name = "zerobunker_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "fs", "io-util", "time"] }
+tokio-util = { version = "0.7", features = ["io", "io-util"] }
+futures-util = "0.3"
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream", "rustls", "http2"] }
+age = { version = "0.13", features = ["armor"] }
+sha2 = "0.10"
+hex = "0.4"
+bytes = "1"
+keyring = { version = "3", features = ["apple-native", "windows-native", "linux-native"] }
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+log = "0.4"
+zeroize = "1"
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3

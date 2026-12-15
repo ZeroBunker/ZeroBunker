@@ -1,0 +1,25 @@
+{
+  "name": "zerobunker-desktop",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "client:dev": "npm run tauri:dev -w @zerobunker/client",
+    "client:build": "npm run tauri:build -w @zerobunker/client",
+    "dev": "npm run tauri:dev -w @zerobunker/client",
+    "build": "npm run tauri:build -w @zerobunker/client"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

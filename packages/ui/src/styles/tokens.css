@@ -1,0 +1,70 @@
+/*
+ * ZeroBunker design tokens, derived from the dark/light design pairs in /design.
+ * Each token is the dark value and its light counterpart, matched position by
+ * position across *.dc.html and Light-*.dc.html.
+ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --kv-bg: #0d1013;              /* window ground */
+  --kv-chrome: #0a0d0f;          /* title bar + nav */
+  --kv-surface: #14191e;         /* cards, unselected chips, dialog */
+  --kv-surface-sunken: #11161a;  /* drop zone */
+  --kv-nav-active: #1a2027;
+  --kv-line-subtle: #1e252c;     /* chrome borders, row separators */
+  --kv-line: #262e37;            /* card borders, track, avatar */
+  --kv-line-strong: #36414d;     /* inputs, secondary buttons */
+  --kv-line-dashed: #4a5663;
+  --kv-text: #e8ecf0;
+  --kv-text-muted: #9da8b4;
+  --kv-accent: #e9b44c;          /* fills: primary button, selected chip, bar */
+  --kv-accent-text: #e9b44c;     /* links, accent text, icons */
+  --kv-accent-hover: #f4cb7a;
+  --kv-accent-border: #e9b44c;   /* outline buttons, done steps */
+  --kv-on-accent: #17120a;
+  --kv-warn-bg: #1c1810;         /* code warning, selected restore speed */
+  --kv-warn-border: #5c4718;
+  --kv-success: #8fdca0;
+  --kv-info: #86bdeb;
+  --kv-danger: #f28b82;          /* not in the design: errors */
+  --kv-overlay: rgba(5, 8, 10, 0.6);
+  --kv-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --kv-close-hover: #c42b1c;
+
+  --kv-font-sans: "Inter", system-ui, sans-serif;
+  --kv-font-display: "Space Grotesk", system-ui, sans-serif;
+  --kv-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --kv-radius-sm: 6px;
+  --kv-radius: 8px;
+  --kv-radius-md: 10px;
+  --kv-radius-lg: 12px;
+  --kv-titlebar-h: 40px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --kv-bg: #f4f5f7;
+  --kv-chrome: #e9ecef;
+  --kv-surface: #ffffff;
+  --kv-surface-sunken: #fafbfc;
+  --kv-nav-active: #dce1e6;
+  --kv-line-subtle: #dde2e7;
+  --kv-line: #d3d9df;
+  --kv-line-strong: #8793a0;
+  --kv-line-dashed: #8793a0;
+  --kv-text: #14191e;
+  --kv-text-muted: #55616e;
+  --kv-accent: #e9b44c;
+  --kv-accent-text: #8a5a00;
+  --kv-accent-hover: #5f3e00;
+  --kv-accent-border: #b07a10;
+  --kv-on-accent: #17120a;
+  --kv-warn-bg: #fff6df;
+  --kv-warn-border: #e2c06a;
+  --kv-success: #1e7a3c;
+  --kv-info: #1f5fa8;
+  --kv-danger: #b3261e;
+  --kv-overlay: rgba(20, 25, 30, 0.45);
+  --kv-shadow: 0 24px 60px rgba(20, 25, 30, 0.25);
+}
