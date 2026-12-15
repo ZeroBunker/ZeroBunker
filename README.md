@@ -39,7 +39,7 @@ Licence: [GNU AGPL-3.0](LICENSE).
 - Node.js 24 and npm (npm workspaces; no pnpm/yarn)
 - Rust 1.85 or newer, plus the Tauri 2 system prerequisites for your OS
   (https://tauri.app/start/prerequisites/)
-- A running ZeroBunker server for anything beyond the UI (default http://localhost:8080)
+- A running ZeroBunker server for anything beyond the UI (default https://api.zerobunker.eu in release builds, http://localhost:8080 in debug builds)
 
 ## Run in development
 

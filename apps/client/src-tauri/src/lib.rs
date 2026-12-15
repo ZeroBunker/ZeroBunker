@@ -36,6 +36,10 @@ use std::sync::{Arc, Mutex};
 
 use tauri::{Emitter, Manager};
 
+/// Release builds talk to the public ZeroBunker server; debug builds to a local dev server.
+#[cfg(not(debug_assertions))]
+pub const DEFAULT_API_BASE: &str = "https://api.zerobunker.eu";
+#[cfg(debug_assertions)]
 pub const DEFAULT_API_BASE: &str = "http://localhost:8080";
 
 pub struct AppState {

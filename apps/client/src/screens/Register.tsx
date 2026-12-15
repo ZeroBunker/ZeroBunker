@@ -11,10 +11,9 @@ import { AuthLayout } from "../components/AuthLayout";
 import { errorText, isCode, isStatus } from "../lib/errors";
 import { useSession } from "../state/session";
 
-// Legal texts of the storage provider that operates the service (currently Krakiun). The owner
-// still has to decide where they live for ZeroBunker; until then the links stay unchanged.
-const TERMS_URL = "https://krakiun.com/vault/terms";
-const PRIVACY_URL = "https://krakiun.com/vault/privacy";
+// Terms and privacy policy on the project's website.
+const TERMS_URL = "https://zerobunker.eu/termeni/";
+const PRIVACY_URL = "https://zerobunker.eu/confidentialitate/";
 
 export function RegisterScreen() {
   const { t } = useTranslation();
