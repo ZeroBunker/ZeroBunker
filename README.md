@@ -21,7 +21,7 @@ ZeroBunker is split over three repositories:
 | Repository | What |
 | ---------- | ---- |
 | [ZeroBunker/backend](https://github.com/ZeroBunker/backend) | The server (Go): API, background jobs, admin CLI |
-| [ZeroBunker/ZeroBunkerApp](https://github.com/ZeroBunker/ZeroBunkerApp) | This desktop app (customers and storage providers) |
+| [ZeroBunker/ZeroBunker](https://github.com/ZeroBunker/ZeroBunker) | This desktop app (customers and storage providers) |
 | [ZeroBunker/admin](https://github.com/ZeroBunker/admin) | ZeroBunker Admin, the desktop app for platform administrators |
 
 | Folder         | What                                                        | Bundle id                     |
