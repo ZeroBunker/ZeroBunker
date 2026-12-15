@@ -11,7 +11,6 @@ use tauri_plugin_dialog::DialogExt;
 
 use zeroize::Zeroize;
 
-use crate::api::ADMIN;
 use crate::crypto;
 use crate::jobs::Progress;
 use crate::provider_archive::ArchiveStatus;
@@ -95,17 +94,7 @@ pub async fn account_delete(state: State<'_, AppState>, password: String) -> App
 /// reachable from here (they go through the auth_* commands so tokens stay in Rust).
 #[tauri::command]
 pub async fn api_request(state: State<'_, AppState>, method: String, path: String, body: Option<Value>) -> AppResult<Value> {
-    if !path.starts_with('/') || path.contains("..") || path.contains("//") || path.contains('#') || path.contains('\\') {
-        return Err(AppError::Invalid("bad path".into()));
-    }
-    let bare = path.split('?').next().unwrap_or("");
-    const TOKEN_PATHS: [&str; 5] = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/logout", "/me/delete"];
-    if TOKEN_PATHS.contains(&bare) {
-        return Err(AppError::Invalid("use the auth commands".into()));
-    }
-    if bare.starts_with("/admin") {
-        return Err(AppError::Invalid("use admin_request".into()));
-    }
+    let bare = check_api_path(&path)?;
     let method = parse_method(&method)?;
     if method == Method::PUT && SECRET_PATHS.contains(&bare.trim_end_matches('/')) {
         return Err(AppError::Invalid("use the provider credential commands".into()));
@@ -116,6 +105,24 @@ pub async fn api_request(state: State<'_, AppState>, method: String, path: Strin
     } else {
         state.api.call(method, &path, body.as_ref()).await
     }
+}
+
+/// Validates a `/v1`-relative path from the webview and returns it without the query string.
+/// Token-issuing endpoints go through the auth commands; platform administration (`/admin...`)
+/// is not part of this app at all (it lives in the separate ZeroBunker Admin app).
+fn check_api_path(path: &str) -> AppResult<&str> {
+    if !path.starts_with('/') || path.contains("..") || path.contains("//") || path.contains('#') || path.contains('\\') {
+        return Err(AppError::Invalid("bad path".into()));
+    }
+    let bare = path.split('?').next().unwrap_or("");
+    const TOKEN_PATHS: [&str; 5] = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/logout", "/me/delete"];
+    if TOKEN_PATHS.contains(&bare) {
+        return Err(AppError::Invalid("use the auth commands".into()));
+    }
+    if bare.starts_with("/admin") {
+        return Err(AppError::Invalid("platform administration is in the ZeroBunker Admin app".into()));
+    }
+    Ok(bare)
 }
 
 /// Provider endpoints whose PUT body carries a secret: only the dedicated commands below
@@ -131,29 +138,6 @@ fn parse_method(method: &str) -> AppResult<Method> {
         "DELETE" => Method::DELETE,
         _ => return Err(AppError::Invalid("bad method".into())),
     })
-}
-
-/// Validates a path relative to `/admin/v1` coming from the webview.
-pub fn admin_path(path: &str) -> AppResult<String> {
-    let ok = path.starts_with('/')
-        && !path.contains("..")
-        && !path.contains("://")
-        && !path.contains('#')
-        && !path.contains('\\')
-        && !path.chars().any(|c| c.is_control() || c == ' ');
-    if !ok {
-        return Err(AppError::Invalid("bad path".into()));
-    }
-    Ok(format!("{ADMIN}{path}"))
-}
-
-/// Platform-admin API call (`role = admin`; the server enforces it). Paths are relative to
-/// `/admin/v1`.
-#[tauri::command]
-pub async fn admin_request(state: State<'_, AppState>, method: String, path: String, body: Option<Value>) -> AppResult<Value> {
-    let full = admin_path(&path)?;
-    let method = parse_method(&method)?;
-    state.api.call(method, &full, body.as_ref()).await
 }
 
 // ---------------------------------------------------------------------------
@@ -549,14 +533,21 @@ pub fn print_window(window: WebviewWindow) -> AppResult<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::{admin_path, SECRET_PATHS};
+    use super::{check_api_path, SECRET_PATHS};
 
     #[test]
-    fn webview_paths_stay_under_the_admin_api() {
-        assert_eq!(admin_path("/stats").unwrap(), "/admin/v1/stats");
-        assert_eq!(admin_path("/vaults?status=open&q=a%20b").unwrap(), "/admin/v1/vaults?status=open&q=a%20b");
-        for bad in ["stats", "/../v1/auth/refresh", "/x#y", "http://evil/x", "/a b", "/a\\b", "/a\nb"] {
-            assert!(admin_path(bad).is_err(), "accepted {bad:?}");
+    fn webview_paths_stay_under_the_customer_and_provider_api() {
+        assert_eq!(check_api_path("/vaults?status=open").unwrap(), "/vaults");
+        assert_eq!(check_api_path("/provider/tapes").unwrap(), "/provider/tapes");
+        for bad in ["vaults", "/../admin/v1/stats", "//evil/x", "/x#y", "/a\\b", "/auth/login", "/auth/refresh", "/me/delete"] {
+            assert!(check_api_path(bad).is_err(), "accepted {bad:?}");
+        }
+    }
+
+    #[test]
+    fn platform_admin_paths_are_refused() {
+        for bad in ["/admin", "/admin/v1/stats", "/admin/v1/providers/x/approve", "/admin?x=1"] {
+            assert!(check_api_path(bad).is_err(), "accepted {bad:?}");
         }
     }
 

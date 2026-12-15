@@ -26,7 +26,11 @@ export const ro = {
     modeLabel: "Ce vrei să faci",
     modeClient: "Client",
     modeProvider: "Furnizor",
-    modeAdmin: "Platformă",
+  },
+  adminAccount: {
+    notice:
+      "Acesta este un cont de administrator al platformei. Administrarea platformei se face din aplicația separată ZeroBunker Admin.",
+    signOut: "Ieși din cont",
   },
   login: {
     title: "Intră în cont", // design

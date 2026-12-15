@@ -2,12 +2,10 @@ import { setupI18n, uiResources } from "@zerobunker/ui";
 import { en } from "./en";
 import { ro } from "./ro";
 import { providerEn, providerRo } from "../provider/i18n";
-import { adminEn, adminRo } from "../admin/i18n";
 
-// One namespace ("app"); the provider and platform-admin sections own their subtrees
-// (`provider.*`, `padmin.*`) in their own folders.
-const roAll = { ...ro, provider: providerRo, padmin: adminRo };
-const enAll = { ...en, provider: providerEn, padmin: adminEn };
+// One namespace ("app"); the provider section owns its subtree (`provider.*`) in its own folder.
+const roAll = { ...ro, provider: providerRo };
+const enAll = { ...en, provider: providerEn };
 
 export const resources = {
   ro: { app: roAll },

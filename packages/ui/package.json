@@ -4,7 +4,7 @@
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
-  "description": "ZeroBunker design tokens, theme, i18n setup and base components (shared by client and admin apps).",
+  "description": "ZeroBunker design tokens, theme, i18n setup and base components (also copied into the ZeroBunker Admin app).",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "exports": {

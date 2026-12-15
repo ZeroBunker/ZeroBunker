@@ -22,7 +22,7 @@ import type { Platform, ProviderPublic } from "../api/types";
 import { enc, listAll, request, withQuery } from "./common/request";
 
 const r = <T,>(method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE", path: string, body?: unknown) =>
-  request<T>("v1", method, path, body);
+  request<T>(method, path, body);
 
 export const providerApi = {
   me: () => r<Provider>("GET", "/provider"),
@@ -34,7 +34,7 @@ export const providerApi = {
   stats: () => r<ProviderStats>("GET", "/provider/stats"),
   create: () => r<Provider>("POST", "/provider"),
   checkStorage: () => r<Provider>("POST", "/provider/storage/check"),
-  hostedCopies: () => listAll<HostedCopy>("v1", "/provider/copies"),
+  hostedCopies: () => listAll<HostedCopy>("/provider/copies"),
 
   paymentsPath: (status: string, method = "", purpose = "") => withQuery("/provider/payments", { status, method, purpose }),
   acceptPayment: (id: string, note?: string) =>
@@ -43,13 +43,13 @@ export const providerApi = {
     r<ProviderPayment>("POST", `/provider/payments/${enc(id)}/reject`, note ? { note } : {}),
 
   tapesPath: (q: string) => withQuery("/provider/tapes", { q }),
-  allTapes: () => listAll<Tape>("v1", "/provider/tapes"),
+  allTapes: () => listAll<Tape>("/provider/tapes"),
   tape: (id: string) => r<Tape>("GET", `/provider/tapes/${enc(id)}`),
   createTape: (t: TapeInput) => r<Tape>("POST", "/provider/tapes", t),
   updateTape: (id: string, t: Partial<TapeInput>) => r<Tape>("PATCH", `/provider/tapes/${enc(id)}`, t),
 
   archiveJobsPath: (status: ArchiveJobStatus | "") => withQuery("/provider/archive-jobs", { status }),
-  archiveJobs: (status: ArchiveJobStatus) => listAll<ArchiveJob>("v1", `/provider/archive-jobs?status=${status}`),
+  archiveJobs: (status: ArchiveJobStatus) => listAll<ArchiveJob>(`/provider/archive-jobs?status=${status}`),
   archiveJob: (id: string) => r<ArchiveJob>("GET", `/provider/archive-jobs/${enc(id)}`),
   claimArchiveJob: (id: string) => r<ArchiveJob>("POST", `/provider/archive-jobs/${enc(id)}/claim`),
   completeArchiveJob: (id: string, tapes: { tape_id: string; position?: string; notes?: string }[]) =>
@@ -57,7 +57,7 @@ export const providerApi = {
   failArchiveJob: (id: string, reason: string) => r<ArchiveJob>("POST", `/provider/archive-jobs/${enc(id)}/fail`, { reason }),
 
   restoreJobsPath: (status: RestoreJobStatus | "") => withQuery("/provider/restore-jobs", { status }),
-  restoreJobs: (status: RestoreJobStatus) => listAll<RestoreJob>("v1", `/provider/restore-jobs?status=${status}`),
+  restoreJobs: (status: RestoreJobStatus) => listAll<RestoreJob>(`/provider/restore-jobs?status=${status}`),
   restoreJob: (id: string) => r<RestoreJobDetail>("GET", `/provider/restore-jobs/${enc(id)}`),
   claimRestoreJob: (id: string) => r<RestoreJob>("POST", `/provider/restore-jobs/${enc(id)}/claim`),
   readyRestoreJob: (id: string) => r<RestoreJob>("POST", `/provider/restore-jobs/${enc(id)}/ready`),

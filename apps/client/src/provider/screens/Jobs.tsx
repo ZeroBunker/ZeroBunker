@@ -32,7 +32,7 @@ export function ArchiveJobsScreen() {
   const { t } = useTranslation();
   const [sp, setSp] = useSearchParams();
   const f = (A_FILTERS.includes(sp.get("status") as AFilter) ? sp.get("status") : "queued") as AFilter;
-  const q = usePaged<ArchiveJob>("v1", providerApi.archiveJobsPath(f === "all" ? "" : f), { refetchInterval: 30_000 });
+  const q = usePaged<ArchiveJob>(providerApi.archiveJobsPath(f === "all" ? "" : f), { refetchInterval: 30_000 });
   return (
     <Page>
       <PageHeader title={t("provider.archive.title")} sub={t("provider.archive.sub")} />
@@ -106,7 +106,7 @@ export function RestoreJobsScreen() {
   const [sp, setSp] = useSearchParams();
   const f = (R_FILTERS.includes(sp.get("status") as RFilter) ? sp.get("status") : "active") as RFilter;
   const active = useQuery({ queryKey: ["provider", "queue", "restore"], queryFn: restoreQueue, refetchInterval: 30_000, enabled: f === "active" });
-  const paged = usePaged<RestoreJob>("v1", providerApi.restoreJobsPath(f === "all" || f === "active" ? "" : f), { enabled: f !== "active" });
+  const paged = usePaged<RestoreJob>(providerApi.restoreJobsPath(f === "all" || f === "active" ? "" : f), { enabled: f !== "active" });
   const items = f === "active" ? (active.data ?? []) : [...paged.items].sort(byDueDate);
   const loading = f === "active" ? active.isLoading : paged.isLoading;
   return (

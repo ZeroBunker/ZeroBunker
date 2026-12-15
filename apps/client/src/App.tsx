@@ -1,6 +1,6 @@
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { AppShell, DownloadIcon, Nav, NavAccount, Page, PlusIcon, Segmented, Spinner, VaultIcon } from "@zerobunker/ui";
+import { AppShell, Button, DownloadIcon, Nav, NavAccount, Notice, Page, PlusIcon, Segmented, Spinner, VaultIcon } from "@zerobunker/ui";
 import { useSession } from "./state/session";
 import { LoginScreen } from "./screens/Login";
 import { RegisterScreen } from "./screens/Register";
@@ -16,14 +16,11 @@ import { RestoreScreen } from "./screens/Restore";
 import { RestoreStatusScreen } from "./screens/RestoreStatus";
 import { AccountScreen } from "./screens/Account";
 import { ProviderNavItems, ProviderSection, useMyProvider } from "./provider";
-import { AdminNavItems, AdminSection } from "./admin";
 
-type Mode = "client" | "provider" | "admin";
+type Mode = "client" | "provider";
 
 function modeOf(path: string): Mode {
-  if (path.startsWith("/provider")) return "provider";
-  if (path.startsWith("/admin")) return "admin";
-  return "client";
+  return path.startsWith("/provider") ? "provider" : "client";
 }
 
 /** Customer navigation. "Verifică copiile" (design) is not in this version. */
@@ -49,20 +46,39 @@ function ClientNavItems() {
   );
 }
 
+/** Platform admins use the separate ZeroBunker Admin app; here they only get a pointer to it. */
+function AdminAccountNotice() {
+  const { t } = useTranslation();
+  const { signOut } = useSession();
+  return (
+    <AppShell>
+      <Page centered>
+        <div style={{ width: "100%", maxWidth: 480, display: "flex", flexDirection: "column", gap: 20 }}>
+          <Notice tone="info" role="status">
+            {t("adminAccount.notice")}
+          </Notice>
+          <Button variant="secondary" onClick={() => void signOut()} style={{ alignSelf: "flex-start" }}>
+            {t("adminAccount.signOut")}
+          </Button>
+        </div>
+      </Page>
+    </AppShell>
+  );
+}
+
 function SignedInLayout() {
   const { t } = useTranslation();
   const { user, status } = useSession();
   const loc = useLocation();
-  const provider = useMyProvider(status === "in" && !!user?.provider);
+  const provider = useMyProvider(status === "in" && !!user?.provider && user.role !== "admin");
   if (status === "out") return <Navigate to="/login" replace state={{ from: loc.pathname }} />;
   if (!user) return null;
+  if (user.role === "admin") return <AdminAccountNotice />;
   const isProvider = !!user.provider || !!provider.data;
-  const isAdmin = user.role === "admin";
   const mode = modeOf(loc.pathname);
   const modes: { mode: Mode; to: string; label: string }[] = [
     { mode: "client", to: "/", label: t("nav.modeClient") },
     ...(isProvider ? [{ mode: "provider" as const, to: "/provider", label: t("nav.modeProvider") }] : []),
-    ...(isAdmin ? [{ mode: "admin" as const, to: "/admin", label: t("nav.modeAdmin") }] : []),
   ];
   return (
     <AppShell
@@ -83,7 +99,7 @@ function SignedInLayout() {
               ))}
             </Segmented>
           ) : null}
-          {mode === "provider" ? <ProviderNavItems /> : mode === "admin" ? <AdminNavItems /> : <ClientNavItems />}
+          {mode === "provider" ? <ProviderNavItems /> : <ClientNavItems />}
         </Nav>
       }
     >
@@ -133,7 +149,6 @@ export function App() {
         <Route path="/restores/:id" element={<RestoreStatusScreen />} />
         <Route path="/account" element={<AccountScreen />} />
         <Route path="/provider/*" element={<ProviderSection />} />
-        <Route path="/admin/*" element={<AdminSection />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

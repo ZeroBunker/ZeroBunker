@@ -83,7 +83,7 @@ export function ProviderNavItems() {
   const restore = useQuery({ queryKey: ["provider", "queue", "restore"], queryFn: restoreQueue, refetchInterval: 60_000, enabled, retry: false });
   const review = useQuery({
     queryKey: ["provider", "queue", "review"],
-    queryFn: () => page<ProviderPayment>("v1", providerApi.paymentsPath("needs_review"), null, 50),
+    queryFn: () => page<ProviderPayment>(providerApi.paymentsPath("needs_review"), null, 50),
     refetchInterval: 60_000,
     enabled,
     retry: false,

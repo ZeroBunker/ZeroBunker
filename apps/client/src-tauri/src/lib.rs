@@ -1,4 +1,5 @@
-//! ZeroBunker desktop app — Rust side (customer, storage provider and platform-admin modes).
+//! ZeroBunker desktop app — Rust side (customer and storage provider modes). Platform
+//! administration is a separate app (ZeroBunker Admin).
 //!
 //! The webview never sees tokens, passphrase-derived keys, secret keys or file bytes:
 //! * `api`     — HTTP client + session (keychain-backed refresh token, transparent refresh)
@@ -109,7 +110,6 @@ pub fn run() {
             commands::auth_logout,
             commands::account_delete,
             commands::api_request,
-            commands::admin_request,
             commands::provider_set_storage,
             commands::provider_set_stripe,
             commands::provider_set_bitcoin,

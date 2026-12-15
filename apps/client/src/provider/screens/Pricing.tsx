@@ -80,8 +80,8 @@ function PaymentsSection() {
   const [filter, setFilter] = useState<Filter>("");
   const [method, setMethod] = useState<"" | "card" | "bitcoin">("");
   const [note, setNote] = useState("");
-  const list = usePaged<ProviderPayment>("v1", providerApi.paymentsPath(filter, method), { refetchInterval: 30_000 });
-  const review = usePaged<ProviderPayment>("v1", providerApi.paymentsPath("needs_review"), { refetchInterval: 30_000 });
+  const list = usePaged<ProviderPayment>(providerApi.paymentsPath(filter, method), { refetchInterval: 30_000 });
+  const review = usePaged<ProviderPayment>(providerApi.paymentsPath("needs_review"), { refetchInterval: 30_000 });
   const [action, setAction] = useState<{ p: ProviderPayment; kind: "accept" | "reject" } | null>(null);
   const filters: Filter[] = ["", "needs_review", "confirming", "paid", "pending", "failed", "expired"];
 
@@ -190,7 +190,7 @@ function PaymentsSection() {
           if (action.kind === "accept") await providerApi.acceptPayment(action.p.id, n);
           else await providerApi.rejectPayment(action.p.id, n);
           setNote("");
-          await qc.invalidateQueries({ queryKey: ["paged", "v1"] });
+          await qc.invalidateQueries({ queryKey: ["paged"] });
           await qc.invalidateQueries({ queryKey: ["provider", "stats"] });
         }}
       >

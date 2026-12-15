@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { BackIcon, Button, Dialog, Notice, PageTitle, StatusBadge, type StatusTone } from "@zerobunker/ui";
 import type { List } from "../../api/providerTypes";
 import { errorText } from "../../lib/errors";
-import { page, type Base } from "./request";
+import { page } from "./request";
 
 export function PageHeader({ title, actions, sub }: { title: ReactNode; actions?: ReactNode; sub?: ReactNode }) {
   return (
@@ -49,12 +49,12 @@ const KNOWN_ERRORS = new Set([
   "stripe_check_failed", "invalid_bitcoin_key", "invalid_bitcoin_address", "wrong_network", "last_payment_method",
   "provider_incomplete", "invalid_state", "provider_exists", "provider_suspended", "label_taken", "unknown_tape",
   "job_not_claimed", "already_complete", "sha256_mismatch", "size_mismatch", "objects_missing", "vault_not_archived",
-  "cannot_disable_self", "account_deleted", "rate_limited",
+  "account_deleted", "rate_limited",
 ]);
 /** Server checks whose message carries a useful detail (shown after the translated text). */
 const WITH_DETAIL = new Set(["storage_check_failed", "stripe_check_failed", "invalid_endpoint"]);
 
-/** Translated message for the API errors of the provider and admin sections. */
+/** Translated message for the API errors of the provider section. */
 export function pvErrorText(e: unknown, t: TFunction<"app">): string {
   if (e instanceof AppError && KNOWN_ERRORS.has(e.code)) {
     const base = t(`provider.errors.${e.code}` as "provider.errors.invalid_state");
@@ -78,10 +78,10 @@ export function Mono({ children, muted }: { children: ReactNode; muted?: boolean
 }
 
 /** Cursor-paginated list ("Load more"). `path` may carry filters. */
-export function usePaged<T>(base: Base, path: string, opts: { refetchInterval?: number; enabled?: boolean } = {}) {
+export function usePaged<T>(path: string, opts: { refetchInterval?: number; enabled?: boolean } = {}) {
   const q = useInfiniteQuery({
-    queryKey: ["paged", base, path],
-    queryFn: ({ pageParam }) => page<T>(base, path, pageParam),
+    queryKey: ["paged", path],
+    queryFn: ({ pageParam }) => page<T>(path, pageParam),
     initialPageParam: null as string | null,
     getNextPageParam: (last: List<T>) => last.next_cursor,
     refetchInterval: opts.refetchInterval,

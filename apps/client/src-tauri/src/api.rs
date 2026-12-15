@@ -18,8 +18,6 @@ use crate::error::{AppError, AppResult};
 
 const KEYCHAIN_SERVICE: &str = "com.zerobunker.app";
 
-/// Platform-admin API prefix (absolute: not under `/v1`).
-pub const ADMIN: &str = "/admin/v1";
 /// Provider operations API, relative to `/v1`.
 pub const PROVIDER: &str = "/provider";
 
@@ -63,11 +61,7 @@ impl Api {
     }
 
     fn url(&self, path: &str) -> String {
-        if path.starts_with("/admin/v1/") || path == ADMIN {
-            format!("{}{}", self.base, path)
-        } else {
-            format!("{}/v1{}", self.base, path)
-        }
+        format!("{}/v1{}", self.base, path)
     }
 
     fn keychain_entry(&self) -> Option<keyring::Entry> {

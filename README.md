@@ -1,4 +1,4 @@
-# ZeroBunker desktop apps
+# ZeroBunker desktop app
 
 The ZeroBunker desktop app (zero-knowledge cold storage on LTO tape, marketplace of storage
 providers — see the server's `docs/V2-PROVIDERS.md`). One Tauri 2 app with a React + TypeScript UI;
@@ -9,17 +9,27 @@ transfer. What an account sees depends on what it is:
   every copy, seal, restore from a chosen copy, transfers, account);
 - an account that owns a provider record: provider mode (`/provider`: onboarding, pricing, storage,
   payment accounts, approval status, archive/restore jobs with the tape bundle flows, tapes, monthly
-  verification, income);
-- `role = admin`: platform mode (`/admin`: provider review, users, vaults, payments, settings, audit).
+  verification, income).
 
-A switch at the top of the navigation moves between the modes the account has.
+A switch at the top of the navigation moves between the modes the account has. Platform
+administration (`role = admin`: provider review, users, vaults, payments, settings, audit log) is not
+part of this app: it lives in the separate ZeroBunker Admin app. An admin account that signs in here
+only gets a notice pointing there, and the app refuses `/admin` API paths.
+
+ZeroBunker is split over three repositories:
+
+| Repository | What |
+| ---------- | ---- |
+| [ZeroBunker/backend](https://github.com/ZeroBunker/backend) | The server (Go): API, background jobs, admin CLI |
+| [ZeroBunker/ZeroBunkerApp](https://github.com/ZeroBunker/ZeroBunkerApp) | This desktop app (customers and storage providers) |
+| [ZeroBunker/admin](https://github.com/ZeroBunker/admin) | ZeroBunker Admin, the desktop app for platform administrators |
 
 | Folder         | What                                                        | Bundle id                     |
 | -------------- | ----------------------------------------------------------- | ----------------------------- |
 | `apps/client`  | The app (product name ZeroBunker)                         | `com.zerobunker.app`        |
 | `packages/ui`  | Shared design tokens, theme, i18n setup and base components | (library, `@zerobunker/ui`) |
 
-They talk to the ZeroBunker server (separate repository); its API contract is in the server's
+The app talks to the ZeroBunker server; its API contract is in the server's
 `docs/ARCHITECTURE.md` and `api/openapi.yaml`.
 
 Licence: [GNU AGPL-3.0](LICENSE).
@@ -40,13 +50,13 @@ npm run dev              # the app (Vite on :1420)
 
 UI-only review in a plain browser: `npm run dev -w @zerobunker/client` and open
 http://localhost:1420/ — outside Tauri, dev builds install a fixture backend
-(`apps/client/src/dev/mockBackend.ts`; `?as=client|provider|admin`, `?out=1` signed out,
+(`apps/client/src/dev/mockBackend.ts`; `?as=client|provider`, `?out=1` signed out,
 `?pstatus=draft|pending|rejected|…`); `?real=1` instead forwards the API calls to a dev server on
 http://localhost:8080 (no Rust: uploads, keys and downloads need the real app). Neither is part of a build.
 
 API address: the `ZEROBUNKER_API_URL` environment variable, else `api_base_url` in
 `config.json` in the app's config folder, else `http://localhost:8080`. On a dev server, log in
-with the server's dev accounts (`make dev-admin`, `make dev-provider` there).
+with the server's dev accounts (`make dev-provider` there).
 
 ## Test
 

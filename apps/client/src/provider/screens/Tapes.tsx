@@ -33,7 +33,7 @@ export function TapesScreen() {
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
   const q = useDebounced(search.trim());
-  const list = usePaged<Tape>("v1", providerApi.tapesPath(q));
+  const list = usePaged<Tape>(providerApi.tapesPath(q));
   const [open, setOpen] = useState(false);
   return (
     <Page>

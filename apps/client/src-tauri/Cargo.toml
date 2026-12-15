@@ -2,7 +2,7 @@
 name = "zerobunker"
 version = "0.1.0"
 license = "AGPL-3.0-only"
-description = "ZeroBunker desktop app (customers, storage providers, platform admins)"
+description = "ZeroBunker desktop app (customers and storage providers)"
 edition = "2021"
 rust-version = "1.85"
 

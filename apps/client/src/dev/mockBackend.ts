@@ -1,7 +1,7 @@
 // DEV ONLY: lets `npm run dev -w @zerobunker/client` render in a plain browser (no Tauri, no
 // server) with fixture data shaped like V2-PROVIDERS.md, for visual review of the screens.
 // Loaded from main.tsx only when import.meta.env.DEV and the page is not inside Tauri.
-// `?as=client|provider|admin` picks the account; `?ready=1` shows a ready restore.
+// `?as=client|provider` picks the account; `?ready=1` shows a ready restore.
 
 import { mockIPC, mockWindows } from "@tauri-apps/api/mocks";
 
@@ -71,7 +71,7 @@ const payments: Record<string, ReturnType<typeof payment>> = {
   "pay-c5": payment("pay-c5", "p-aa", "pending", "bitcoin", { bitcoin: { address: "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq", amount_sats: 5945, rate: 9000000, expires_at: iso(0.02), txid: null, confirmations: 0, received_sats: 0, required_confirmations: 2, network: "testnet", status: "open", uri: "bitcoin:bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq?amount=0.00005945" } }),
   "pay-c6": payment("pay-c6", "p-td", "pending", null),
 };
-const user = { id: "u1", email: "andrei@exemplu.ro", name: "Andrei Popescu", locale: "ro", role: as === "admin" ? "admin" : "user", email_verified: true, provider: as === "client" ? null : { id: "p-kv", status: "approved" }, created_at: iso(-400) };
+const user = { id: "u1", email: "andrei@exemplu.ro", name: "Andrei Popescu", locale: "ro", role: "user", email_verified: true, provider: as === "client" ? null : { id: "p-kv", status: "approved" }, created_at: iso(-400) };
 const myProvider = {
   id: "p-kv", owner_user_id: "u1", status: params.get("pstatus") ?? "approved", review_note: params.get("pstatus") === "rejected" ? "Verificarea stocării a eșuat." : null,
   public_name: "Krakiun Vault", country: "RO", languages: ["ro", "en"], description: "serviciul principal", contact_email: "vault@krakiun.example", contact_phone: "+40 000 000 000",
@@ -128,14 +128,6 @@ function api(method: string, path: string): unknown {
   return {};
 }
 
-function admin(path: string): unknown {
-  const p = path.split("?")[0]!;
-  if (p === "/stats") return { users: { total: 214, verified: 190, disabled: 2, deleted: 5 }, providers_by_status: { approved: 5, pending: 2, draft: 3 }, vaults_by_status: { open: 12, sealed: 4, archived: 160 }, archived_bytes: 491e12 };
-  if (p === "/providers") return list([{ ...myProvider, id: "p-new", public_name: "Nordic Tape AB", country: "SE", status: "pending", submitted_at: iso(-1) }, myProvider]);
-  if (p.startsWith("/providers/")) return { ...myProvider, id: "p-new", public_name: "Nordic Tape AB", country: "SE", status: "pending" };
-  return list([]);
-}
-
 // `?real=1`: forward the API commands to a real dev server (http://localhost:8080, CORS allows :1420)
 // so the screens can be checked against real data. Tokens live in this page's memory only (dev).
 let token: string | null = sessionStorage.getItem("dev.token");
@@ -179,8 +171,6 @@ function installReal() {
         return null;
       case "api_request":
         return real("/v1", String(a.method), String(a.path), a.body);
-      case "admin_request":
-        return real("/admin/v1", String(a.method), String(a.path), a.body);
       case "provider_set_storage":
         return real("/v1", "PUT", "/provider/storage", { endpoint: a.endpoint, region: a.region, bucket: a.bucket, access_key: a.accessKey || undefined, secret_key: a.secretKey || undefined, force_path_style: a.forcePathStyle });
       case "provider_set_stripe":
@@ -222,8 +212,6 @@ export function installMockBackend() {
         return { api_base_url: "mock", version: "dev" };
       case "api_request":
         return api(String(a.method), String(a.path));
-      case "admin_request":
-        return admin(String(a.path));
       case "staging_open":
       case "staging_snapshot":
       case "staging_add_paths":

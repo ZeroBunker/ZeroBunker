@@ -1,6 +1,6 @@
-// Provider-side and platform-admin types (server/docs/ARCHITECTURE.md v2, api/openapi.yaml). Secrets are never
+// Provider-side types (server/docs/ARCHITECTURE.md v2, api/openapi.yaml). Secrets are never
 // returned by the API: only `configured` + a short hint.
-import type { Payment, PaymentMethod, ProviderHistory, ProviderPricing, RestoreSpeed, VaultCopy, VaultStatus } from "./types";
+import type { Payment, PaymentMethod, ProviderHistory, ProviderPricing, RestoreSpeed } from "./types";
 
 export type ProviderStatus = "draft" | "pending" | "approved" | "rejected" | "suspended" | "delisted";
 
@@ -31,7 +31,7 @@ export interface ProviderVerification {
   overdue: boolean;
 }
 
-/** GET /provider (own) and GET /admin/v1/providers/{id} (full view, never secrets). */
+/** GET /provider (own full view, never secrets). */
 export interface Provider {
   id: string;
   owner_user_id: string;
@@ -58,12 +58,6 @@ export interface Provider {
 }
 
 export type SubmitPart = "profile" | "pricing" | "storage" | "payments";
-
-/** GET /admin/v1/providers[/{id}]: provider + owner identity. */
-export interface AdminProvider extends Provider {
-  owner_email: string;
-  deleted_at: string | null;
-}
 
 // ---------------------------------------------------------------------------
 // Provider operations (/v1/provider/...). Tape, archive-job and restore-job shapes follow v1
@@ -291,115 +285,4 @@ export interface ArchiveStatusInfo {
 export interface RestoreStatusInfo {
   progress: JobProgress | null;
   verified_folder: string | null;
-}
-
-// ---------------------------------------------------------------------------
-// Platform admin (/admin/v1)
-// ---------------------------------------------------------------------------
-
-export interface AdminUser {
-  provider?: { id: string; status: ProviderStatus } | null;
-  id: string;
-  email: string;
-  name: string;
-  locale: "ro" | "en";
-  role: "user" | "admin";
-  email_verified: boolean;
-  created_at: string;
-  disabled: boolean;
-  vault_count: number;
-  deleted_at: string | null;
-}
-
-export interface AdminVault {
-  id: string;
-  name: string;
-  status: VaultStatus;
-  key_mode: "passphrase" | "age";
-  quota_bytes: number;
-  used_bytes: number;
-  object_count: number;
-  period_days: number;
-  staging_expires_at: string | null;
-  archive_bytes: number | null;
-  sealed_at: string | null;
-  archived_at: string | null;
-  archive_code_hint: string | null;
-  active_restore_id: string | null;
-  created_at: string;
-  owner_id: string;
-  owner_email: string;
-  purged_at: string | null;
-  deleted_at: string | null;
-  owner_deleted_at: string | null;
-  total_price_cents?: number;
-  copies: VaultCopy[];
-}
-
-/** Restore as returned in the admin vault detail (customer `restore` shape). */
-export interface AdminRestore {
-  id: string;
-  vault_id: string;
-  copy_id: string;
-  provider: { id: string; public_name: string; country: string } | null;
-  status: string;
-  speed: RestoreSpeed;
-  price_cents: number;
-  bytes: number;
-  paid_at: string | null;
-  due_at: string | null;
-  ready_at: string | null;
-  failure_reason: string | null;
-  created_at: string;
-}
-
-export interface AdminVaultDetail {
-  vault: AdminVault;
-  archive_jobs: (ArchiveJob & { provider_id?: string })[];
-  restores: AdminRestore[];
-}
-
-export interface AdminPayment extends Payment {
-  user_id: string;
-  user_email: string;
-  card_gateway?: string | null;
-  card_ref?: string | null;
-  reviewed_at?: string | null;
-}
-
-export interface AdminStats {
-  users?: { total: number; verified: number; disabled: number; deleted: number };
-  providers_by_status?: Partial<Record<ProviderStatus, number>>;
-  vaults_by_status?: Partial<Record<VaultStatus, number>>;
-  copies_by_status?: Partial<Record<string, number>>;
-  vaults_by_copies?: Partial<Record<string, number>>;
-  staging_used_bytes?: number;
-  archived_bytes?: number;
-  orphaned_tape_bytes?: number;
-  payments_paid_cents_total?: number;
-  payments_paid_cents_30d?: number;
-  archive_jobs?: Partial<Record<string, number>>;
-  restore_jobs?: Partial<Record<string, number>>;
-  incidents?: number;
-  tapes?: number;
-  payments_needing_review?: number;
-}
-
-export interface AuditEntry {
-  id: string;
-  actor_id: string | null;
-  actor_email: string | null;
-  action: string;
-  target_type: string;
-  target_id: string;
-  details: Record<string, unknown> | null;
-  ip: string | null;
-  created_at: string;
-}
-
-/** PUT /admin/v1/platform. */
-export interface PlatformInput {
-  size_tiers_gb: number[];
-  period_days: number[];
-  max_providers_per_vault: number;
 }

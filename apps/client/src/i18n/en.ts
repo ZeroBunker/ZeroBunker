@@ -28,7 +28,10 @@ export const en: Strings<typeof ro> = {
     modeLabel: "What do you want to do",
     modeClient: "Customer",
     modeProvider: "Provider",
-    modeAdmin: "Platform",
+  },
+  adminAccount: {
+    notice: "This is a platform administrator account. Platform administration lives in the separate ZeroBunker Admin app.",
+    signOut: "Sign out",
   },
   login: {
     title: "Sign in",
