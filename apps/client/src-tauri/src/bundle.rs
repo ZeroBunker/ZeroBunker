@@ -272,8 +272,13 @@ impl Bundle {
             return Err(AppError::Integrity(format!("{} is not a regular file", tmp.display())));
         }
         let data = serde_json::to_vec_pretty(vj)?;
-        fs::write(&tmp, data)?;
-        fs::File::open(&tmp)?.sync_all()?;
+        {
+            // One writable handle for write + sync: Windows refuses to flush a read-only handle.
+            use std::io::Write;
+            let mut f = fs::File::create(&tmp)?;
+            f.write_all(&data)?;
+            f.sync_all()?;
+        }
         fs::rename(&tmp, &p)?;
         Ok(())
     }
