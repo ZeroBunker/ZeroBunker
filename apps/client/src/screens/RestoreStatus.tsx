@@ -292,7 +292,7 @@ function DownloadPanel({ restore: r, vault: v, downloadDays }: { restore: Restor
       <p className="kv-p kv-muted">
         {r.download_expires_at
           ? t("restoreStatus.availableUntil", { date: formatDate(r.download_expires_at) })
-          : t("restoreStatus.availableFor", { days: downloadDays ?? 7 })}
+          : t("restoreStatus.availableFor", { count: downloadDays ?? 7 })}
       </p>
     </>
   );

@@ -1,24 +1,31 @@
-import { i18next } from "@zerobunker/ui";
+import { currentLanguage, i18next, intlLocale, isRtl } from "@zerobunker/ui";
 
-const loc = () => (i18next.language === "en" ? "en-GB" : "ro-RO");
+/** The Intl locale of the active interface language (e.g. "de-DE", "ar"). */
+export const loc = () => intlLocale(i18next.resolvedLanguage ?? i18next.language);
 
-/** Decimal units per the contract (1 GB = 10^9, 1 TB = 10^12): "412 GB", "2,1 TB". */
-export function formatBytes(bytes: number | null | undefined): string {
+/** Decimal units per the contract (1 GB = 10^9, 1 TB = 10^12): "412 GB", "2,1 TB", "2,1 To", "2,1 ТБ". */
+export function formatBytes(bytes: number | null | undefined, locale = loc()): string {
+  const s = formatBytesRaw(bytes, locale);
+  // In RTL text a size with a Latin unit ("86 TB" in Hebrew) would be reordered to "TB 86".
+  return locale === loc() && isRtl(currentLanguage()) ? `\u2068${s}\u2069` : s;
+}
+
+function formatBytesRaw(bytes: number | null | undefined, locale: string): string {
   const b = Math.max(0, bytes ?? 0);
   const units: [number, string][] = [
-    [1e12, "TB"],
-    [1e9, "GB"],
-    [1e6, "MB"],
-    [1e3, "KB"],
+    [1e12, "terabyte"],
+    [1e9, "gigabyte"],
+    [1e6, "megabyte"],
+    [1e3, "kilobyte"],
   ];
   for (const [size, unit] of units) {
     if (b >= size) {
       const v = b / size;
       const digits = v >= 100 || Number.isInteger(v) ? 0 : 1;
-      return `${new Intl.NumberFormat(loc(), { maximumFractionDigits: digits }).format(v)} ${unit}`;
+      return new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: "short", maximumFractionDigits: digits }).format(v);
     }
   }
-  return `${b} B`;
+  return new Intl.NumberFormat(locale, { style: "unit", unit: "byte", unitDisplay: "short" }).format(b);
 }
 
 /** Tier label from GB: 250 → "250 GB", 1000 → "1 TB". */
@@ -26,13 +33,9 @@ export function formatTier(gb: number): string {
   return formatBytes(gb * 1e9);
 }
 
-/** Integer cents → "20,60 €" (ro) / "€20.60" (en). */
+/** Integer cents → "20,60 €" (ro), "€20.60" (en), "20,60 €" (de)… per the active language. */
 export function formatEur(cents: number | null | undefined): string {
-  const v = (cents ?? 0) / 100;
-  if (i18next.language === "en") {
-    return new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR" }).format(v);
-  }
-  return `${new Intl.NumberFormat("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v)} €`;
+  return new Intl.NumberFormat(loc(), { style: "currency", currency: "EUR" }).format((cents ?? 0) / 100);
 }
 
 /** Rate in cents → "50" (€/TB) */
@@ -40,12 +43,12 @@ export function formatRate(cents: number): string {
   return new Intl.NumberFormat(loc(), { maximumFractionDigits: 2 }).format(cents / 100);
 }
 
-/** "02.11.2026" */
-export function formatDate(iso: string | null | undefined): string {
+/** "02.11.2026" (ro), "02/11/2026" (en-GB), "2026/11/02" (ja)… */
+export function formatDate(iso: string | null | undefined, locale = loc()): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
-  return new Intl.DateTimeFormat(loc(), { day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
+  return new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
 }
 
 /** "14.12.2026, 09:12" */

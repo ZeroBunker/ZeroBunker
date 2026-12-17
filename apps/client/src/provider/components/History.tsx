@@ -29,7 +29,7 @@ export function HistoryCard({ history, title, note }: { history: ProviderHistory
         </div>
       </dl>
       {n > 0 ? (
-        <ul className="kv-stack" style={{ gap: 10, margin: 0, paddingLeft: 18 }}>
+        <ul className="kv-stack" style={{ gap: 10, margin: 0, paddingInlineStart: 18 }}>
           {history.incidents.map((i) => (
             <li key={i.id}>
               <div className="kv-stack" style={{ gap: 4 }}>

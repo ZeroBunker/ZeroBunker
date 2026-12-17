@@ -388,7 +388,7 @@ function RecordTapes({ job: j, onCompleted, disabled }: { job: ArchiveJob; onCom
         }}
       >
         <p className="kv-p">{t("provider.archive.completeNote")}</p>
-        <ul className="kv-p" style={{ margin: 0, paddingLeft: 20 }}>
+        <ul className="kv-p" style={{ margin: 0, paddingInlineStart: 20 }}>
           {rows.map((r, i) => (
             <li key={i} className="kv-mono">
               {byId.get(r.tape_id)?.label ?? r.tape_id}

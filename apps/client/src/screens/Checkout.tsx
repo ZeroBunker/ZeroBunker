@@ -131,7 +131,7 @@ export function CheckoutScreen() {
           </>
         }
       >
-        <p className="kv-p">{t("checkout.dropBody", { remaining: n - 1 })}</p>
+        <p className="kv-p">{t("checkout.dropBody", { count: n - 1 })}</p>
         {err ? <p className="kv-p kv-danger">{errorText(err, t)}</p> : null}
       </Dialog>
     </Page>

@@ -1,6 +1,4 @@
-import { i18next } from "@zerobunker/ui";
-
-const loc = () => (i18next.language === "en" ? "en-GB" : "ro-RO");
+import { loc } from "../../lib/format";
 
 export { formatBytes, formatDate, formatDateTime, formatEur } from "../../lib/format";
 
@@ -35,7 +33,12 @@ export function shortId(id: string | null | undefined): string {
 export function centsToEuroInput(cents: number | null | undefined): string {
   if (cents === null || cents === undefined) return "";
   const s = String(cents / 100);
-  return i18next.language === "en" ? s : s.replace(".", ",");
+  return decimalComma() ? s.replace(".", ",") : s;
+}
+
+/** Whether the active language writes decimals with a comma (inputs keep Latin digits either way). */
+function decimalComma(): boolean {
+  return new Intl.NumberFormat(loc()).formatToParts(1.5).find((p) => p.type === "decimal")?.value === ",";
 }
 
 /** "0,5" / "0.5" → 50 cents; null if not a valid non-negative amount with ≤ 2 decimals. */
@@ -81,7 +84,7 @@ export const COUNTRY_CODES = [
 export function countryName(code: string | null | undefined): string {
   if (!code) return "—";
   try {
-    return new Intl.DisplayNames([i18next.language === "en" ? "en" : "ro"], { type: "region" }).of(code.toUpperCase()) ?? code;
+    return new Intl.DisplayNames([loc()], { type: "region" }).of(code.toUpperCase()) ?? code;
   } catch {
     return code;
   }
@@ -91,8 +94,8 @@ export const LANGUAGE_CODES = ["ro", "en", "de", "fr", "it", "es", "pt", "nl", "
 
 export function languageName(code: string): string {
   try {
-    const n = new Intl.DisplayNames([i18next.language === "en" ? "en" : "ro"], { type: "language" }).of(code);
-    return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
+    const n = new Intl.DisplayNames([loc()], { type: "language" }).of(code);
+    return n ? n.charAt(0).toLocaleUpperCase(loc()) + n.slice(1) : code;
   } catch {
     return code;
   }

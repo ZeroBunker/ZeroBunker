@@ -128,7 +128,7 @@ export function RestoreScreen() {
                 {t("restore.found", {
                   name: vaultFound.name,
                   size: formatBytes(vaultFound.archive_bytes),
-                  copies: usable.length === 1 ? t("common.copies_1") : t("common.copies_n", { count: usable.length }),
+                  copies: t("common.copies", { count: usable.length }),
                   date: formatDate(vaultFound.sealed_at),
                 })}
               </div>

@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
-import { Button, buttonClass, Card, Checkbox, Notice, Page, Spinner } from "@zerobunker/ui";
+import { Button, buttonClass, Card, Checkbox, intlLocale, Notice, Page, Spinner } from "@zerobunker/ui";
 import { api, native } from "../api/client";
 import type { Vault } from "../api/types";
 import { StorageSteps } from "../components/Steps";
@@ -28,7 +28,7 @@ export function SealedScreen() {
 }
 
 function SealedView({ vault: v }: { vault: Vault }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const qc = useQueryClient();
   const [code, setCode] = useState<string | null>(null);
   const [err, setErr] = useState<unknown>(null);
@@ -62,6 +62,14 @@ function SealedView({ vault: v }: { vault: Vault }) {
 
   const pdf = async () => {
     if (!code) return;
+    // The PDF writer (src-tauri/src/pdf.rs) uses the standard Helvetica font, which only has Latin
+    // characters (Romanian diacritics are transliterated). Other languages get the sheet in English
+    // rather than text full of "?".
+    const pdfLang = i18n.language === "ro" ? "ro" : "en";
+    const fixedT = i18n.getFixedT(pdfLang);
+    // Without the bidi isolates added around interpolated values while an RTL language is active.
+    const t = ((...args: Parameters<typeof fixedT>) => String(fixedT(...args)).replace(/[\u2066-\u2069]/g, "")) as typeof fixedT;
+    const locale = intlLocale(pdfLang);
     try {
       await native.saveCodePdf(`ZeroBunker - ${v.name}.pdf`, [
         { text: t("sealed.pdfTitle"), size: 18 },
@@ -70,9 +78,9 @@ function SealedView({ vault: v }: { vault: Vault }) {
         { text: code, size: 26, mono: true, gap: 4 },
         {
           text: [
-            t("sealed.archived", { size: formatBytes(v.archive_bytes) }),
-            phrase.short,
-            t("sealed.sealedAt", { date: formatDate(v.sealed_at) }),
+            t("sealed.archived", { size: formatBytes(v.archive_bytes, locale) }),
+            t("common.copies", { count: phrase.n }),
+            t("sealed.sealedAt", { date: formatDate(v.sealed_at, locale) }),
           ].join(" · "),
           size: 10,
           gap: 18,

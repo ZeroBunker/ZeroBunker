@@ -73,7 +73,7 @@ export function VerificationScreen() {
           <Notice tone="error">
             <div className="kv-stack" style={{ gap: 6 }}>
               <strong style={{ fontWeight: 600 }}>{t("provider.verification.consequencesTitle")}</strong>
-              <ul style={{ margin: 0, paddingLeft: 18 }}>
+              <ul style={{ margin: 0, paddingInlineStart: 18 }}>
                 <li>{t("provider.verification.cons1")}</li>
                 <li>{t("provider.verification.cons2")}</li>
                 <li>{t("provider.verification.cons3")}</li>
@@ -189,7 +189,7 @@ function LostConfirm({ selected, enabled, onDone }: { selected: [string, LostDra
         }}
       >
         <p className="kv-p">{t("provider.verification.lostConfirmNote")}</p>
-        <ul className="kv-p" style={{ margin: 0, paddingLeft: 20 }}>
+        <ul className="kv-p" style={{ margin: 0, paddingInlineStart: 20 }}>
           {selected.map(([cid, d]) => (
             <li key={cid}>
               <span className="kv-mono">{shortId(cid)}</span> — {d.summary.trim()}

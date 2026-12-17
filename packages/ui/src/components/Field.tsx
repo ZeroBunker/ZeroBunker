@@ -113,13 +113,14 @@ export function Select<T extends string>({
 }: {
   value: T;
   onChange: (v: T) => void;
-  options: { value: T; label: string }[];
+  /** `lang` marks an option written in another language (e.g. language names in a switcher). */
+  options: { value: T; label: string; lang?: string }[];
   label: string;
 }) {
   return (
     <select className="kv-select" aria-label={label} value={value} onChange={(e) => onChange(e.target.value as T)}>
       {options.map((o) => (
-        <option key={o.value} value={o.value}>
+        <option key={o.value} value={o.value} lang={o.lang}>
           {o.label}
         </option>
       ))}

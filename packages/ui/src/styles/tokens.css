@@ -31,9 +31,14 @@
   --kv-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   --kv-close-hover: #c42b1c;
 
-  --kv-font-sans: "Inter", system-ui, sans-serif;
-  --kv-font-display: "Space Grotesk", system-ui, sans-serif;
-  --kv-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Bundled fonts cover Latin, Cyrillic, Greek and Vietnamese (Space Grotesk: Latin only, so it
+     falls back to Inter). Other scripts use the system's fonts (see the :lang() rules below);
+     nothing is downloaded. */
+  --kv-font-fallback: system-ui, sans-serif;
+  --kv-font-sans: "Inter", var(--kv-font-fallback);
+  --kv-font-display: "Space Grotesk", "Inter", var(--kv-font-fallback);
+  /* Codes and figures are Latin; words in other scripts inside mono text use the script's UI font. */
+  --kv-font-mono: "JetBrains Mono", ui-monospace, var(--kv-font-fallback);
 
   --kv-radius-sm: 6px;
   --kv-radius: 8px;
@@ -67,4 +72,33 @@
   --kv-danger: #b3261e;
   --kv-overlay: rgba(20, 25, 30, 0.45);
   --kv-shadow: 0 24px 60px rgba(20, 25, 30, 0.25);
+}
+
+/* ---------- System fonts for scripts the bundled fonts do not cover (macOS, Windows, Linux) ---------- */
+
+:root:lang(ar) {
+  --kv-font-fallback: "Geeza Pro", "SF Arabic", "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", system-ui, sans-serif;
+}
+:root:lang(he) {
+  --kv-font-fallback: "SF Hebrew", "Arial Hebrew", "Segoe UI", "Noto Sans Hebrew", system-ui, sans-serif;
+}
+:root:lang(hi) {
+  --kv-font-fallback: "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+:root:lang(th) {
+  --kv-font-fallback: "Thonburi", "Leelawadee UI", "Noto Sans Thai", system-ui, sans-serif;
+}
+:root:lang(ja) {
+  --kv-font-fallback: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", system-ui, sans-serif;
+}
+:root:lang(ko) {
+  --kv-font-fallback: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", system-ui, sans-serif;
+}
+:root:lang(zh) {
+  --kv-font-fallback: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif;
+}
+/* Letter-spacing breaks joined scripts (Arabic letters, the Devanagari headline). */
+:root:lang(ar) *,
+:root:lang(hi) * {
+  letter-spacing: normal !important;
 }

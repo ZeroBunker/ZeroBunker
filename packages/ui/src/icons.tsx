@@ -65,9 +65,10 @@ export function StepCheckIcon({ size = 12, ...p }: P) {
     </svg>
   );
 }
-export function BackIcon({ size = 16, ...p }: P) {
+/** "Back" chevron; mirrored in right-to-left languages. */
+export function BackIcon({ size = 16, className, ...p }: P) {
   return (
-    <svg {...base(size, p, "0 0 16 16", 1.8)}>
+    <svg {...base(size, p, "0 0 16 16", 1.8)} className={className ? `kv-icon-directional ${className}` : "kv-icon-directional"}>
       <path d="M10 3L5 8l5 5" />
     </svg>
   );

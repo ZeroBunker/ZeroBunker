@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { Button, Checkbox, storedLanguage, TextField } from "@zerobunker/ui";
+import { Button, Checkbox, currentLanguage, TextField } from "@zerobunker/ui";
 import { COUNTRY_CODES, countryName } from "../provider/common/format";
 import { MY_PROVIDER_KEY } from "../provider/useMyProvider";
 import { useQueryClient } from "@tanstack/react-query";
@@ -10,6 +10,7 @@ import { api } from "../api/client";
 import { AuthLayout } from "../components/AuthLayout";
 import { errorText, isCode, isStatus } from "../lib/errors";
 import { useSession } from "../state/session";
+import { serverLocale } from "../lib/locale";
 
 // Terms and privacy policy on the project's website.
 const TERMS_URL = "https://zerobunker.eu/termeni/";
@@ -52,7 +53,7 @@ export function RegisterScreen() {
         email.trim(),
         password,
         name.trim(),
-        storedLanguage(),
+        serverLocale(currentLanguage()),
         true,
         role === "provider" ? { public_name: publicName.trim(), country } : undefined,
       );
@@ -93,7 +94,7 @@ export function RegisterScreen() {
         <div role="group" aria-labelledby="reg-role" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
           {(["client", "provider"] as const).map((r) => (
             <button key={r} type="button" className="kv-option kv-option--compact" aria-pressed={role === r} onClick={() => setRole(r)}>
-              <span style={{ display: "flex", flexDirection: "column", gap: 2, textAlign: "left" }}>
+              <span style={{ display: "flex", flexDirection: "column", gap: 2, textAlign: "start" }}>
                 <span className="kv-option__title">{t(`register.role_${r}`)}</span>
                 <span className="kv-muted" style={{ fontSize: 13 }}>
                   {t(`register.role_${r}Note`)}

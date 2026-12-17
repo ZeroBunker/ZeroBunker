@@ -19,7 +19,7 @@ export function copiesPhrase(v: Vault, t: TFunction<"app">) {
     word,
     /** "3 · RO, CH, IT" (design V2-Main "Copii" column). */
     code: n ? `${n} · ${countries.join(", ")}` : "—",
-    short: n === 1 ? t("common.copies_1") : t("common.copies_n", { count: n }),
+    short: t("common.copies", { count: n }),
     sealedTitle,
   };
 }

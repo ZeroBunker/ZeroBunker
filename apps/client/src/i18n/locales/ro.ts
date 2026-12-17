@@ -1,6 +1,8 @@
 // Romanian (default). Copy marked "design" is verbatim from /design/*.dc.html;
 // the rest covers states the design does not show, in the same voice.
-export const ro = {
+import type { AppMessages } from "../types";
+
+const ro: AppMessages<"ro"> = {
   common: {
     eyebrow: "ZeroBunker · Zero Knowledge Cold Storage", // design
     cancel: "Renunță", // design
@@ -12,9 +14,12 @@ export const ro = {
     errorGeneric: "Ceva n-a mers. Încearcă din nou.",
     errorNetwork: "Nu ne putem conecta la server. Verifică legătura la internet.",
     from: "din", // design ("din 1 TB")
-    days: "{{count}} zile", // design ("7 zile")
-    copies_1: "1 copie",
-    copies_n: "{{count}} copii",
+    days_one: "{{count}} zi",
+    days_few: "{{count}} zile", // design ("7 zile")
+    days_other: "{{count}} de zile",
+    copies_one: "{{count}} copie",
+    copies_few: "{{count}} copii",
+    copies_other: "{{count}} de copii",
     num2: "două",
     num3: "trei",
   },
@@ -108,7 +113,9 @@ export const ro = {
     haveCode: "Am un cod de arhivare", // design
     newVault: "Seif nou", // design
     openSection: "Spațiu temporar deschis", // design
-    openUntil: "Mai poți încărca {{count}} zile.",
+    openUntil_one: "Mai poți încărca {{count}} zi.",
+    openUntil_few: "Mai poți încărca {{count}} zile.",
+    openUntil_other: "Mai poți încărca {{count}} de zile.",
     uploaded: "{{size}} încărcat", // design
     ofQuota: "din {{size}}", // design
     usedAria: "{{pct}}% din spațiu ocupat", // design
@@ -136,8 +143,12 @@ export const ro = {
     colVerified: "Ultima verificare",
     available: "Disponibil",
     archiving: "Se arhivează",
-    copiesLost: "{{count}} copie pierdută",
-    providersLine: "{{count}} furnizori: {{countries}}.",
+    copiesLost_one: "{{count}} copie pierdută",
+    copiesLost_few: "{{count}} copii pierdute",
+    copiesLost_other: "{{count}} de copii pierdute",
+    providersLine_one: "{{count}} furnizor: {{countries}}.",
+    providersLine_few: "{{count}} furnizori: {{countries}}.",
+    providersLine_other: "{{count}} de furnizori: {{countries}}.",
   },
   status: {
     pending_payment: "Neplătit",
@@ -187,7 +198,9 @@ export const ro = {
     chooseProviders: "Alege furnizorii",
   },
   staging: {
-    remaining: "Spațiu temporar deschis, mai sunt {{days}} zile", // design
+    remaining_one: "Spațiu temporar deschis, mai e {{count}} zi",
+    remaining_few: "Spațiu temporar deschis, mai sunt {{count}} zile", // design
+    remaining_other: "Spațiu temporar deschis, mai sunt {{count}} de zile",
     expiredTitle: "Spațiul temporar a expirat",
     drop: "Trage aici fișiere sau foldere", // design
     pickFiles: "Alege de pe calculator", // design
@@ -200,7 +213,9 @@ export const ro = {
     st_queued: "În așteptare",
     st_paused: "Pus pe pauză",
     st_failed: "Eroare",
-    files: "{{done}} din {{count}} fișiere",
+    files_one: "{{done}} din {{count}} fișier",
+    files_few: "{{done}} din {{count}} fișiere",
+    files_other: "{{done}} din {{count}} de fișiere",
     pause: "Pauză",
     resume: "Continuă",
     cancelItem: "Oprește",
@@ -222,11 +237,16 @@ export const ro = {
     sealConfirmBody:
       "Sigilarea nu se poate anula: după ea nu mai poți adăuga sau șterge fișiere. Cei {{size}} încărcați pleacă la arhivare și primești codul de arhivare.",
     sealConfirmPaid: "Arhivarea e deja plătită fiecărui furnizor, de la crearea seifului. Nu mai plătești nimic acum.",
-    waitUploads: "Așteaptă să se termine încărcarea ({{count}} fișiere rămase).",
+    waitUploads_one: "Așteaptă să se termine încărcarea ({{count}} fișier rămas).",
+    waitUploads_few: "Așteaptă să se termine încărcarea ({{count}} fișiere rămase).",
+    waitUploads_other: "Așteaptă să se termine încărcarea ({{count}} de fișiere rămase).",
     sealEmpty: "Adaugă cel puțin un fișier înainte de sigilare.",
     savingList: "Salvăm lista criptată a fișierelor…",
-    unknownObjects:
+    unknownObjects_one: "Seiful are {{count}} fișier încărcat de pe alt dispozitiv. Deblochează seiful ca să-l vezi și să poți sigila.",
+    unknownObjects_few:
       "Seiful are {{count}} fișiere încărcate de pe alt dispozitiv. Deblochează seiful ca să le vezi și să poți sigila.",
+    unknownObjects_other:
+      "Seiful are {{count}} de fișiere încărcate de pe alt dispozitiv. Deblochează seiful ca să le vezi și să poți sigila.",
     unlockImport: "Deblochează",
     connectionLost: "Încărcarea s-a oprit: {{error}}",
     resumeAll: "Reia încărcarea",
@@ -237,11 +257,17 @@ export const ro = {
     archivePaidAt: "Arhivare la {{name}}, {{amount}}",
     destUpToDate: "la zi",
     destCopying: "se copiază, {{pct}}%",
-    destFailed: "eroare la {{count}} fișiere",
+    destFailed_one: "eroare la {{count}} fișier",
+    destFailed_few: "eroare la {{count}} fișiere",
+    destFailed_other: "eroare la {{count}} de fișiere",
     extendNote: "Fiecare furnizor își încasează singur prelungirea. Noua dată se aplică după ce toate plățile sunt confirmate.",
-    extendSplit: "Suma se împarte în {{count}} plăți, câte una pentru fiecare furnizor.",
+    extendSplit_one: "Suma se plătește furnizorului într-o singură plată.",
+    extendSplit_few: "Suma se împarte în {{count}} plăți, câte una pentru fiecare furnizor.",
+    extendSplit_other: "Suma se împarte în {{count}} de plăți, câte una pentru fiecare furnizor.",
     extensionPending: "Ai deja o prelungire care așteaptă plata.",
-    extensionWaiting: "Prelungire de {{count}} zile neplătită",
+    extensionWaiting_one: "Prelungire de {{count}} zi neplătită",
+    extensionWaiting_few: "Prelungire de {{count}} zile neplătită",
+    extensionWaiting_other: "Prelungire de {{count}} de zile neplătită",
   },
   sealed: {
     title: "Seiful a fost sigilat", // design
@@ -278,7 +304,6 @@ export const ro = {
     st_archived: "Disponibil, în bune condiții", // design (archived)
     st_sealed: "Sigilat, în curs de arhivare",
     st_open: "Spațiu temporar deschis",
-    st_other: "{{status}}",
     archivedAt: "Pe bandă din {{date}}.",
     copiesTitle: "Copii",
     actions: "Acțiuni", // design
@@ -288,7 +313,9 @@ export const ro = {
     contents: "Conținut",
     contentsLocked: "Lista fișierelor e criptată cu cheia seifului. Deblochează seiful ca s-o vezi.",
     unlock: "Deblochează",
-    files: "{{count}} fișiere · {{size}}",
+    files_one: "{{count}} fișier · {{size}}",
+    files_few: "{{count}} fișiere · {{size}}",
+    files_other: "{{count}} de fișiere · {{size}}",
     colPath: "Fișier",
     colSize: "Mărime",
     colModified: "Modificat",
@@ -392,11 +419,15 @@ export const ro = {
     pickKeyFile: "Alege fișierul cheii",
     keyFileLoaded: "Cheia este încărcată.",
     download: "Descarcă și decriptează {{size}}", // design
-    availableFor: "Datele rămân disponibile {{days}} zile de la livrare. După aceea e nevoie de o nouă recuperare.", // design (placeholder filled)
+    availableFor_one: "Datele rămân disponibile {{count}} zi de la livrare. După aceea e nevoie de o nouă recuperare.",
+    availableFor_few: "Datele rămân disponibile {{count}} zile de la livrare. După aceea e nevoie de o nouă recuperare.", // design (placeholder filled)
+    availableFor_other: "Datele rămân disponibile {{count}} de zile de la livrare. După aceea e nevoie de o nouă recuperare.",
     availableUntil: "Descărcarea e disponibilă până pe {{date}}.",
     downloading: "Descărcăm și decriptăm: {{done}} din {{total}} fișiere",
     current: "Acum: {{path}}",
-    doneTitle: "Gata. Toate cele {{count}} fișiere au fost verificate (SHA-256) și decriptate.",
+    doneTitle_one: "Gata. {{count}} fișier a fost verificat (SHA-256) și decriptat.",
+    doneTitle_few: "Gata. Toate cele {{count}} fișiere au fost verificate (SHA-256) și decriptate.",
+    doneTitle_other: "Gata. Toate cele {{count}} de fișiere au fost verificate (SHA-256) și decriptate.",
     open: "Deschide folderul",
     cancelDownload: "Oprește",
     resumeDownload: "Continuă descărcarea",
@@ -511,14 +542,18 @@ export const ro = {
     checksValue: "{{done}} din {{expected}}",
     lost: "Date pierdute",
     noIncident: "niciun incident",
-    incidents: "{{count}} incident,",
+    incidents_one: "{{count}} incident,",
+    incidents_few: "{{count}} incidente,",
+    incidents_other: "{{count}} de incidente,",
     publicReport: "raport public",
     payWith: "Plată: {{methods}}",
     methodCard: "card",
     methodBitcoin: "Bitcoin",
     countNone: "Niciun furnizor ales",
     count1: "O copie, într-o țară",
-    countN: "{{count}} copii în {{count}} țări",
+    countN_one: "O copie, într-o țară",
+    countN_few: "{{count}} copii în {{count}} țări",
+    countN_other: "{{count}} de copii în {{count}} de țări",
     totalNote: "Spațiu temporar, {{size}} × {{days}} zile, plus arhivarea spațiului ales, la fiecare furnizor. Plătești acum, o singură dată; sigilarea e gratuită.",
     continue: "Continuă la plată",
     reportTitle: "Incidente publice: {{name}}",
@@ -529,15 +564,21 @@ export const ro = {
   checkout: {
     title: "Plată",
     intro1: "Furnizorul își încasează direct partea, pentru",
-    introN: "Fiecare furnizor își încasează singur partea, deci sunt {{count}} plăți separate, pentru",
+    introN_one: "Furnizorul își încasează direct partea, pentru",
+    introN_few: "Fiecare furnizor își încasează singur partea, deci sunt {{count}} plăți separate, pentru",
+    introN_other: "Fiecare furnizor își încasează singur partea, deci sunt {{count}} de plăți separate, pentru",
     opensWhen1: "Seiful se deschide când plata este confirmată.",
-    opensWhenN: "Seiful se deschide când toate cele {{count}} plăți sunt confirmate.",
+    opensWhenN_one: "Seiful se deschide când plata este confirmată.",
+    opensWhenN_few: "Seiful se deschide când toate cele {{count}} plăți sunt confirmate.",
+    opensWhenN_other: "Seiful se deschide când toate cele {{count}} de plăți sunt confirmate.",
     confirmedOf: "{{done}} din {{count}} confirmată.",
     openVault: "Deschide seiful",
     later: "Plătesc mai târziu",
     dead: "Seiful nu mai așteaptă plata (a expirat sau a fost șters). Creează unul nou.",
     dropTitle: "Renunți la {{name}}?",
-    dropBody: "Copia de la acest furnizor nu se mai face. Seiful rămâne cu {{remaining}} copii (sau copie). Nu plătești nimic acestui furnizor.",
+    dropBody_one: "Copia de la acest furnizor nu se mai face. Seiful rămâne cu {{count}} copie. Nu plătești nimic acestui furnizor.",
+    dropBody_few: "Copia de la acest furnizor nu se mai face. Seiful rămâne cu {{count}} copii. Nu plătești nimic acestui furnizor.",
+    dropBody_other: "Copia de la acest furnizor nu se mai face. Seiful rămâne cu {{count}} de copii. Nu plătești nimic acestui furnizor.",
     dropConfirm: "Renunță la acest furnizor",
     dropPaid: "Copia de la acest furnizor e deja plătită, deci nu mai poate fi renunțată.",
     dropInProgress: "Plata către acest furnizor e în curs de confirmare. Așteaptă rezultatul.",
@@ -547,7 +588,9 @@ export const ro = {
     title: "Plată",
     amount: "Sumă",
     provider: "Furnizor",
-    separate: "Sunt {{count}} plăți separate, câte una pentru fiecare furnizor.",
+    separate_one: "Este o singură plată, către furnizor.",
+    separate_few: "Sunt {{count}} plăți separate, câte una pentru fiecare furnizor.",
+    separate_other: "Sunt {{count}} de plăți separate, câte una pentru fiecare furnizor.",
     method: "Metoda de plată",
     card: "Card",
     bitcoin: "Bitcoin",
@@ -583,3 +626,5 @@ export const ro = {
     restoreExpired: "Plata recuperării a expirat. Pornește o recuperare nouă din „Recuperează date”.",
   },
 } as const;
+
+export default ro;

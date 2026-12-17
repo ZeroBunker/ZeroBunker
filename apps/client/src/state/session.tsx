@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { listen } from "@tauri-apps/api/event";
-import { setLanguage, storedLanguage } from "@zerobunker/ui";
+import { setLanguage } from "@zerobunker/ui";
 import { api } from "../api/client";
 import type { User } from "../api/types";
+import { shouldAdoptServerLocale } from "../lib/locale";
 
 /** A message for the sign-in screen after the session ended on purpose. */
 export type SignedOutNotice = "accountDeleted";
@@ -29,9 +30,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setUserState(u);
     if (u) setNotice(null);
     setStatus(u ? "in" : "out");
-    if (u && (u.locale === "ro" || u.locale === "en") && u.locale !== storedLanguage()) {
-      void setLanguage(u.locale);
-    }
+    if (u && shouldAdoptServerLocale(u.locale)) void setLanguage(u.locale);
   }, []);
 
   useEffect(() => {

@@ -66,7 +66,7 @@ export function StatusPanel({ provider: p, compact }: { provider: Provider; comp
                   <span className="kv-sr-only">{ok ? t("provider.panel.done") : t("provider.panel.missing")}</span>
                 </span>
                 {!ok ? (
-                  <Link to={to} style={{ marginLeft: "auto" }}>
+                  <Link to={to} style={{ marginInlineStart: "auto" }}>
                     {t("provider.panel.complete")}
                   </Link>
                 ) : null}

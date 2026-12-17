@@ -12,7 +12,7 @@ import { Button, Card, ChoiceChips, Dialog, Notice, QrCode, Spinner, StatusBadge
 import { api } from "../api/client";
 import type { Payment, PaymentMethod, PaymentStatus, ProviderPublic } from "../api/types";
 import { errorText, isCode } from "../lib/errors";
-import { formatEur } from "../lib/format";
+import { formatEur, loc } from "../lib/format";
 import { countryName } from "../provider/common/format";
 
 const TERMINAL: PaymentStatus[] = ["paid", "failed", "expired"];
@@ -235,7 +235,7 @@ export function PaymentCard({
                   <div className="kv-muted" style={{ fontSize: 13 }}>
                     {t("pay.quoteValid", {
                       time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`,
-                      rate: new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 }).format(pay.bitcoin.rate / 100),
+                      rate: new Intl.NumberFormat(loc(), { maximumFractionDigits: 0 }).format(pay.bitcoin.rate / 100),
                     })}
                   </div>
                   <div style={{ display: "flex", gap: 10, alignItems: "center" }}>

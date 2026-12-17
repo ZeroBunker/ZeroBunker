@@ -87,7 +87,7 @@ a.pv-stat:hover {
   color: var(--kv-text-muted);
 }
 .pv-nav-count {
-  margin-left: auto;
+  margin-inline-start: auto;
   min-width: 22px;
   height: 20px;
   padding: 0 6px;

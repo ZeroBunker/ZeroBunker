@@ -5,8 +5,11 @@ import { useTranslation } from "react-i18next";
 import {
   Button,
   Checkbox,
+  currentLanguage,
   DataTable,
   DetailRow,
+  LANGUAGE_INFO,
+  languageOptions,
   Dialog,
   Notice,
   Page,
@@ -25,6 +28,7 @@ import { api, native } from "../api/client";
 import type { DeletionPreview, PaymentStatus } from "../api/types";
 import { errorText, isCode, isStatus } from "../lib/errors";
 import { formatDate, formatEur } from "../lib/format";
+import { serverLocale } from "../lib/locale";
 import { useProviderPublic } from "../components/Payments";
 import { useSession, useUser } from "../state/session";
 
@@ -43,7 +47,8 @@ function ProviderName({ id }: { id: string }) {
 }
 
 export function AccountScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const lang = currentLanguage();
   const nav = useNavigate();
   const user = useUser();
   const { setUser, signOut } = useSession();
@@ -56,8 +61,11 @@ export function AccountScreen() {
   const changeLanguage = async (lng: Language) => {
     setLangErr(null);
     await setLanguage(lng);
+    // The server only knows ro/en (it picks the e-mail language); the exact choice stays on this computer.
+    const locale = serverLocale(lng);
+    if (locale === user.locale) return;
     try {
-      setUser(await api.updateMe({ locale: lng }));
+      setUser(await api.updateMe({ locale }));
     } catch (e) {
       setLangErr(e);
     }
@@ -103,16 +111,13 @@ export function AccountScreen() {
           <div className="kv-card">
             <DetailRow
               label={t("account.language")}
-              value={i18n.language === "en" ? "English" : "Română"}
+              value={<span lang={lang}>{LANGUAGE_INFO[lang].name}</span>}
               action={
                 <Select<Language>
                   label={t("account.language")}
-                  value={(i18n.language === "en" ? "en" : "ro") as Language}
+                  value={lang}
                   onChange={changeLanguage}
-                  options={[
-                    { value: "ro", label: "Română" },
-                    { value: "en", label: "English" },
-                  ]}
+                  options={languageOptions()}
                 />
               }
             />
@@ -434,7 +439,7 @@ function DeletionSummary({ p }: { p: DeletionPreview }) {
               justifyContent: "space-between",
               gap: 16,
               padding: "10px 0",
-              paddingLeft: r.sub ? 20 : 0,
+              paddingInlineStart: r.sub ? 20 : 0,
               borderBottom: i < shown.length - 1 ? "1px solid var(--kv-line)" : undefined,
             }}
           >

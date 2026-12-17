@@ -194,7 +194,7 @@ function StagingView({ vault: v }: { vault: Vault }) {
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "8px 16px" }}>
         <PageTitle>{v.name}</PageTitle>
         <span className={isOpen ? "kv-muted" : "kv-danger"}>
-          {isOpen ? t("staging.remaining", { days: daysUntil(v.staging_expires_at) }) : t("staging.expiredTitle")}
+          {isOpen ? t("staging.remaining", { count: daysUntil(v.staging_expires_at) }) : t("staging.expiredTitle")}
         </span>
       </div>
 
